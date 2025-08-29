@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewBag.Title = "ShowUser";
+}
+
+<h2>ShowUser</h2>
+<table border="5" style="background-color:green;color:white;height:40px;width:700px">
+    <tr style="background-color:red;height:40px">
+        <th>Employee Id:</th>
+        <th>Employee Name</th>
+        <th>Employee Salary:</th>
+        <th>Employee Age:</th>
+        <th>Employee Department</th>
+        <th>Employee Course</th>
+        <th></th>
+        <th></th>
+    </tr>
+
+    @foreach (var d in ViewBag.data)
+    {
+        <tr>
+            <td>@d.Empid</td>
+            <td>@d.Name</td>
+            <td>@d.Salary</td>
+            <td>@d.Age</td>
+            <td>@d.department</td>
+            <td>@d.course</td>
+            <td>@Html.ActionLink("Delete", "DeleteEmployee", new {A=d.Empid})</td>
+            <td>@Html.ActionLink("Edit", "AddUser", new {B=d.Empid})</td>
+        </tr>
+    }
+</table>
+

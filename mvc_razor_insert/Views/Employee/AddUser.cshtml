@@ -1,0 +1,45 @@
+﻿@model mvc_razor_insert.Models.tblemployee
+@{
+    ViewBag.Title = "AddUser";
+}
+
+<h2>AddUser</h2>
+@using (Html.BeginForm("AddUser", "Employee", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.Empid);
+    <table border="5" style="background-color:aqua">
+        <tr>
+            <td>Employee Name</td>
+            <td>@Html.TextBoxFor(m => m.Name)</td>
+        </tr>
+
+        <tr>
+            <td>Employee Salary</td>
+            <td>@Html.TextBoxFor(m => m.Salary)</td>
+        </tr>
+
+        <tr>
+            <td>Employee Age</td>
+            <td>@Html.TextBoxFor(m => m.Age)</td>
+        </tr>
+
+        <tr>
+            <td>Employee Department</td>
+            <td>@Html.DropDownListFor(m=>m.department,new SelectList(ViewBag.dpt,"departmentid","departmentname"),"--Select--") </td>
+        </tr>
+
+        <tr>
+            <td>Employee Course</td>
+            <td>@Html.DropDownListFor(m => m.course, new SelectList(ViewBag.crs, "courseid", "coursename"), "--Select--") </td>
+        </tr>
+
+
+
+
+        <tr>
+            <td></td>
+            <td><input type="submit" value="@ViewBag.BT" /></td>
+        </tr>
+    </table>
+}
+
